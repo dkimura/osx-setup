@@ -170,13 +170,8 @@ while read -r source skills; do
 done <<'EOF'
 AnIT012/nihongo nihongo
 ayghri/i-have-adhd i-have-adhd
-coji/natural-japanese natural-japanese
 github/gh-stack gh-stack
 humanlayer/skills show-me visual-pr
-mattpocock/skills ask-matt code-review codebase-design diagnosing-bugs domain-modeling grill-with-docs implement implement-spec improve-codebase-architecture pr prototype research retro setup-matt-pocock-skills tdd to-spec to-tickets triage wayfinder wizard
-mattpocock/skills claude-handoff loop-me setup-ts-deep-modules writing-beats writing-fragments writing-shape
-mattpocock/skills git-guardrails-claude-code migrate-to-shoehorn scaffold-exercises setup-pre-commit
-mattpocock/skills grill-me grilling handoff teach to-questionnaire wait-what writing-for-agents
 nulab/bee using-bee
 raine/git-surgeon git-surgeon
 stablyai/orca orca-cli orchestration
