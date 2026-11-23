@@ -233,10 +233,27 @@ for dir in /opt/homebrew/Cellar/*/; do
 done
 '''
 
+[tasks.brew-libraries]
+description = "List files in installed formulae that link a library that is not installed"
+run = '''
+missing="$(
+  find -H /opt/homebrew/opt/* -type f \( -perm -u+x -o -name '*.dylib' -o -name '*.so' -o -name '*.bundle' \) -exec otool -L {} + 2>/dev/null |
+    awk '!/^\t/ { file = $0; sub(/:$/, "", file); next } $1 ~ /^\/opt\/homebrew\// { print $1, file }' |
+    while read -r lib file; do test -e "$lib" || echo "$file links $lib"; done
+)"
+test -z "$missing" || { echo "$missing"; exit 1; }
+'''
+
 [doctor.checks.arm64]
 description = "Running on Apple Silicon"
 run = "test \"$(uname -m)\" = arm64"
 hint = "This setup supports Apple Silicon Macs only. Do not run the terminal under Rosetta."
+
+# A keg can stay linked to a library whose formula is no longer installed (git 2.56.0_2 to curl, gitui 0.28.1 to openssl@3).
+[doctor.checks.brew-libraries]
+description = "Installed formulae link only installed libraries"
+run = "{{ mise_bin }} run --quiet brew-libraries"
+hint = "Run `mise run brew-libraries` to list the files. Upgrade the formula that owns each file with `mise bootstrap packages upgrade brew:<name>`. If the version does not change, move /opt/homebrew/Cellar/<name>/<version> aside and run `mise bootstrap packages apply brew:<name>`."
 
 [doctor.checks.clt]
 description = "Xcode Command Line Tools are installed"

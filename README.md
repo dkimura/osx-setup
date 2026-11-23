@@ -98,6 +98,7 @@ mise bootstrap packages upgrade --dry-run
 mise bootstrap packages upgrade
 mise run cleanup --dry-run
 mise run cleanup
+mise doctor project
 npx skills update -g
 sudo softwareupdate --install
 ```
@@ -107,6 +108,7 @@ sudo softwareupdate --install
 - `mise bootstrap`は、新しく宣言したパッケージを入れ、Fishプラグインを`fisher update`で更新する。取得に失敗したプラグインがあると、`fish_plugins`を元に戻して止まる。宣言したエージェントのスキルのうち、入っていないものを`npx skills add`で`~/.agents/skills`に入れる。App Storeのアプリを入れるときは、パスワードを求められる。
 - `mise bootstrap packages upgrade`は、入っているFormula・Cask・App Storeのアプリを最新にする。Formulaの古い版は`Cellar`に残るので、`mise run cleanup`で消す。`/opt/homebrew`のリンクがまだ向いている版は消さずに残す。
 - 宣言から外したFormulaは、`mise bootstrap packages prune`で消す。消したあとに残る空のディレクトリは、`mise run cleanup`で片付ける。
+- `mise doctor project`は、Formulaがリンクしているライブラリが消えていないかも確かめる。gitがcurlに、gituiがopenssl@3にリンクしたまま、リンク先のFormulaが消えていたことがある。失敗したら、`mise run brew-libraries`で該当するファイルを一覧し、そのFormulaを`mise bootstrap packages upgrade brew:<name>`で上げる。版が変わらず上がらないときは、`/opt/homebrew/Cellar/<name>/<版>`を退避してから`mise bootstrap packages apply brew:<name>`で入れ直す。
 - `dotfiles/mise/config.toml`のツールは、`tool_update.global_auto`により、使うときに1日1回確かめて更新される。すぐ上げたいときは`mise upgrade`を実行する。nodeは最新のLTSを追う。
 - `npx skills update -g`は、入っているスキルを最新にする。スキルを足すときは、`mise.toml`の`skills`タスクに出所と名前を書く。`~/.agents/.skill-lock.json`から復元するコマンドはないので、lockファイルは管理しない。
 - mise本体は`auto_update`で自動で更新される。すぐ上げたいときは`mise self-update`を実行する。
