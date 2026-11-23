@@ -168,6 +168,7 @@ while read -r source skills; do
     npx -y skills add "$source" -g -a claude-code codex -y -s $missing </dev/null || exit 1
   fi
 done <<'EOF'
+AnIT012/nihongo nihongo
 ayghri/i-have-adhd i-have-adhd
 coji/natural-japanese natural-japanese
 github/gh-stack gh-stack
