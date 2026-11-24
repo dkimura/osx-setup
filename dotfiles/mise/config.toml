@@ -8,6 +8,5 @@ tool_update.global_auto = true
 bun = "latest"
 go = "latest"
 node = "lts"
-"github:pingdotgg/t3code" = "latest"
 "github:raine/git-surgeon" = "latest"
 "github:yusukebe/ax" = "latest"

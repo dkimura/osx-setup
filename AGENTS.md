@@ -33,7 +33,7 @@ git diff --check
 
 ## パッケージを足すとき
 
-- 自分で更新するツール（claude・codex・agy）は、`[bootstrap.hooks.post-packages]` で、`~/.local/bin` になければ公式インストーラを実行し、更新はツールに任せる。mise で入れると更新が `minimum_release_age` の分だけ遅れ、ツールの自動更新も切る必要がある。自分で更新しないツール（t3）は、`dotfiles/mise/config.toml` の `[tools]` に書き、`tool_update.global_auto` で mise に更新させる。
+- 自分で更新するツール（claude・codex・agy）は、`[bootstrap.hooks.post-packages]` で、`~/.local/bin` になければ公式インストーラを実行し、更新はツールに任せる。mise で入れると更新が `minimum_release_age` の分だけ遅れ、ツールの自動更新も切る必要がある。自分で更新しないツール（git-surgeon）は、`dotfiles/mise/config.toml` の `[tools]` に書き、`tool_update.global_auto` で mise に更新させる。
 - サードパーティ tap の Formula は、`[bootstrap.packages]` に `brew:owner/tap/name` で書いてよい。Cask と同じく、hook で入れた Ruby 3 で定義を評価する。mise は bottle を使わずに Formula の install 処理を実行するので、Homebrew と同じには動かない。ダウンロードしたバイナリをそのまま置く Formula（ax）は、実行権のないファイルが入る。足す前に `mise bootstrap packages apply <package>` で入れて、コマンドが動くか確かめる。GitHub Releases のバイナリを置くだけの CLI は、Ruby が要らない `github:` で `dotfiles/mise/config.toml` に書く。
 - tap の Cask は、定義の評価に Ruby 3 が要る。macOS の Ruby は 2.6 なので、`[bootstrap.hooks.pre-packages]` で mise の Ruby 3 を入れ、mise はそれを見つけて使う。hook は apply のときしか動かないため、新しい Mac で最初の bootstrap より前に実行した `status` と `--dry-run` は失敗する。mise の DSL が対応していない記述があると、Ruby があっても失敗する。
 - `[bootstrap.packages]` は種類ごとにアルファベット順を保つ。

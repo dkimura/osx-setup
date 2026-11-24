@@ -28,7 +28,6 @@ task.run_auto_install = false
 "brew-cask:openlogi" = "latest"
 "brew-cask:rectangle" = "latest"
 "brew-cask:stablyai/orca/orca" = "latest"
-"brew-cask:t3-code" = "latest"
 "brew-cask:tailscale-app" = "latest"
 "brew-cask:thaw" = "latest"
 "brew-cask:thebrowsercompany-dia" = "latest"

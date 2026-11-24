@@ -112,8 +112,8 @@ sudo softwareupdate --install
 - `dotfiles/mise/config.toml`のツールは、`tool_update.global_auto`により、使うときに1日1回確かめて更新される。すぐ上げたいときは`mise upgrade`を実行する。nodeは最新のLTSを追う。
 - `npx skills update -g`は、入っているスキルを最新にする。スキルを足すときは、`mise.toml`の`skills`タスクに出所と名前を書く。`~/.agents/.skill-lock.json`から復元するコマンドはないので、lockファイルは管理しない。
 - mise本体は`auto_update`で自動で更新される。すぐ上げたいときは`mise self-update`を実行する。
-- claude・codex・agyは、それぞれ自分で更新する。t3はmiseのツールとして更新される。
-- Orca・T3 Codeのアプリは、それぞれ自分で更新する。
+- claude・codex・agyは、それぞれ自分で更新する。
+- Orcaのアプリは、自分で更新する。
 
 ## 構成
 
