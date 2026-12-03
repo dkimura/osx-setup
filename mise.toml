@@ -32,6 +32,7 @@ task.run_auto_install = false
 "brew-cask:thaw" = "latest"
 "brew-cask:thebrowsercompany-dia" = "latest"
 "brew-cask:typeless" = "latest"
+"brew-cask:yksr-melt/meltype/meltype" = "latest"
 "brew-cask:zed" = "latest"
 "brew:act" = "latest"
 "brew:actionlint" = "latest"
@@ -67,6 +68,9 @@ task.run_auto_install = false
 # Take over an app that is already installed instead of replacing it, which can revoke its Privacy & Security permissions.
 [bootstrap.brew]
 adopt = true
+
+[bootstrap.brew.taps]
+"yksr-melt/meltype" = "https://github.com/yksr-melt/Meltype.git"
 
 # Casks from third-party taps are evaluated with Ruby 3, which macOS lacks; mise finds the one this installs.
 [bootstrap.hooks.pre-packages]

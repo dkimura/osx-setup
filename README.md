@@ -26,9 +26,10 @@ Karabinerのインストーラは、dotfilesより先に`~/.config/karabiner`を
 適用が終わったら、ログインし直してから次の順に進める。
 
 1. Karabiner-Elementsの権限を許可する。
-2. 1Passwordにサインインし、設定 → 開発者（Settings → Developer）でSSH agentをオンにする。commitには1Passwordの鍵で署名するので、ここを済ませるまでcommitは失敗する。
-3. App Storeにサインインする。
-4. 次のコマンドで、agentが動いているかを確かめ、App Storeのアプリを入れる。
+2. システム設定 → キーボード → 入力ソース →「編集…」→「+」→ 日本語で、Meltypeを追加する。一覧に出ないときは、もう一度ログインし直す。
+3. 1Passwordにサインインし、設定 → 開発者（Settings → Developer）でSSH agentをオンにする。commitには1Passwordの鍵で署名するので、ここを済ませるまでcommitは失敗する。
+4. App Storeにサインインする。
+5. 次のコマンドで、agentが動いているかを確かめ、App Storeのアプリを入れる。
 
 ```bash
 cd ~/Document/ghq/github.com/dkimura/osx-setup
